@@ -19,6 +19,6 @@ jobs:
           assert len(wl_files) >= 14, f"Expected >= 14 .wl files, found {len(wl_files)}"
           for f in wl_files:
               txt = f.read_text(encoding="utf-8")
-              assert "BeginPackage" in txt or "Module[" in txt or "::usage" in txt or ":=" in txt, f"Invalid .wl syntax in {f}"
+              assert "::Package::" in txt or "BeginPackage" in txt or "Module[" in txt or "::usage" in txt or ":=" in txt, f"Invalid .wl syntax in {f}"
           print(f"Verified {len(wl_files)} Wolfram Language (.wl) packages.")
           EOF
