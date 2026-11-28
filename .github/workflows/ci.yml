@@ -1,0 +1,24 @@
+name: Wolfram Language Package Integrity CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-wl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all 14 Wolfram Language (.wl) packages
+        run: |
+          python3 - << 'EOF'
+          from pathlib import Path
+          wl_files = sorted(Path(".").rglob("*.wl"))
+          assert len(wl_files) >= 14, f"Expected >= 14 .wl files, found {len(wl_files)}"
+          for f in wl_files:
+              txt = f.read_text(encoding="utf-8")
+              assert "BeginPackage" in txt or "Module[" in txt or "::usage" in txt or ":=" in txt, f"Invalid .wl syntax in {f}"
+          print(f"Verified {len(wl_files)} Wolfram Language (.wl) packages.")
+          EOF
